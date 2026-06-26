@@ -43,4 +43,4 @@ If this policy changes, the "Last updated" date above will be revised.
 
 ## Contact
 
-Questions about this policy: lee.aylett@xwp.co
+Questions about this policy: laylett@gmail.com
