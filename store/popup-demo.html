@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="../popup.css" />
+  <script>
+    // Sample, fully generic data for store screenshots. Scene chosen via hash.
+    const TAB = "https://staging.example.com/products/widgets/blue-widget/";
+    const SCENES = {
+      main: {
+        active: "Marketing site",
+        profiles: [
+          { name: "Marketing site", domains: ["staging.example.com", "preprod.example.com", "www.example.com"] },
+        ],
+        after: null,
+      },
+      profiles: {
+        active: "Marketing site",
+        profiles: [
+          { name: "Marketing site", domains: ["staging.example.com", "preprod.example.com", "www.example.com"] },
+          { name: "Docs site", domains: ["docs-staging.example.com", "docs.example.com"] },
+        ],
+        after: "newprofile",
+      },
+      add: {
+        active: "New site",
+        profiles: [{ name: "New site", domains: [] }],
+        after: null,
+      },
+    };
+    const scene = SCENES[location.hash.slice(1)] || SCENES.main;
+
+    window.chrome = {
+      tabs: {
+        query: () => Promise.resolve([{ url: TAB }]),
+        create: () => Promise.resolve({}),
+      },
+      storage: {
+        sync: {
+          get(def, cb) { cb({ profiles: scene.profiles, activeProfile: scene.active }); },
+          set(obj, cb) { if (cb) cb(); },
+        },
+      },
+      windows: {
+        getCurrent: () => Promise.resolve({ id: 1, left: 0, top: 0, width: 800, height: 600 }),
+        update: () => Promise.resolve(),
+        create: () => Promise.resolve(),
+      },
+      system: {
+        display: { getInfo: () => Promise.resolve([{ isPrimary: true, workArea: { left: 0, top: 0, width: 1920, height: 1040 } }]) },
+      },
+    };
+    window.__scene = scene;
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Env Domain Switcher</h1>
+    <p class="current">Current host: <span id="current-host">…</span></p>
+    <p class="current path">Path: <span id="current-path">…</span></p>
+  </header>
+
+  <section class="profile-bar">
+    <label for="profile-select" class="profile-label">Profile</label>
+    <select id="profile-select" title="Switch profile"></select>
+    <button id="new-profile" type="button" class="icon-btn" title="New profile">＋</button>
+    <button id="rename-profile" type="button" class="icon-btn" title="Rename this profile">✎</button>
+    <button id="delete-profile" type="button" class="icon-btn" title="Delete this profile">🗑</button>
+  </section>
+
+  <section id="new-profile-row" class="new-profile-row" hidden>
+    <input id="new-profile-name" type="text" placeholder="New profile name" autocomplete="off" spellcheck="false" />
+    <button id="confirm-profile" type="button">Create</button>
+    <button id="cancel-profile" type="button">Cancel</button>
+  </section>
+
+  <button id="add-current" type="button" class="add-current">＋ Add current domain</button>
+
+  <section class="add-row">
+    <input id="new-domain" type="text" placeholder="e.g. staging.example.com" autocomplete="off" spellcheck="false" />
+    <button id="add-domain" type="button" title="Add domain">Add</button>
+  </section>
+
+  <p id="validation" class="validation"></p>
+
+  <ul id="domain-list" class="domain-list"></ul>
+  <p id="empty-hint" class="empty-hint">No alternative domains in this profile yet. Add one above.</p>
+
+  <section class="actions">
+    <button id="open-all" type="button" class="primary">Open all in new tabs</button>
+  </section>
+
+  <p id="status" class="status" role="status"></p>
+
+  <script src="../popup.js"></script>
+  <script>
+    // Apply any scene-specific UI state after the popup has rendered.
+    setTimeout(() => {
+      if (window.__scene.after === "newprofile") {
+        document.getElementById("new-profile").click();
+        document.getElementById("new-profile-name").value = "Email templates";
+      }
+    }, 120);
+  </script>
+</body>
+</html>

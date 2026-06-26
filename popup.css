@@ -1,0 +1,281 @@
+:root {
+  --bg: #1e1f24;
+  --panel: #2a2c33;
+  --border: #3a3d46;
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --accent: #4f8cff;
+  --accent-hover: #3a78f0;
+  --danger: #ff6b6b;
+  --warn: #ffcc66;
+  --green: #2ecc71;
+  --green-bg: rgba(46, 204, 113, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  margin: 0;
+  padding: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.current {
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.current span {
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+.current.path span {
+  color: var(--accent);
+}
+
+.profile-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#profile-select {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+}
+
+#profile-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.icon-btn {
+  padding: 6px 9px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.new-profile-row {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+.new-profile-row[hidden] {
+  display: none;
+}
+
+#new-profile-name {
+  flex: 1;
+  padding: 7px 9px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+}
+
+#new-profile-name:focus {
+  outline: none;
+}
+
+.add-current {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.add-row {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+#new-domain {
+  flex: 1;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+}
+
+#new-domain:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.validation {
+  display: none;
+  margin: 8px 0;
+  padding: 7px 9px;
+  border: 1px solid var(--warn);
+  border-radius: 6px;
+  background: rgba(255, 204, 102, 0.1);
+  color: var(--warn);
+  font-size: 12px;
+  text-align: center;
+}
+
+.domain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.domain-list li {
+  padding: 9px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.domain-list li.current {
+  border-color: var(--green);
+  background: var(--green-bg);
+}
+
+.row-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row-top .name {
+  flex: 1;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  word-break: break-all;
+}
+
+li.current .row-top .name {
+  color: var(--green);
+}
+
+.badge-current {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.row-top .remove {
+  padding: 2px 8px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+}
+
+.row-top .remove:hover {
+  color: var(--danger);
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.row-actions button {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.empty-hint {
+  margin: 8px 0;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+}
+
+.actions {
+  margin-top: 10px;
+}
+
+.actions button {
+  width: 100%;
+}
+
+.status {
+  min-height: 16px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.status.error {
+  color: var(--danger);
+}

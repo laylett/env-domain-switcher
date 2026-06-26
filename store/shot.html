@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1280px; height: 800px; overflow: hidden; }
+    body {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      padding: 0 90px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      /* Opaque background (screenshots must have no transparency). */
+      background:
+        radial-gradient(900px 600px at 12% 0%, rgba(255, 149, 0, 0.22), transparent 60%),
+        radial-gradient(900px 700px at 100% 100%, rgba(79, 140, 255, 0.30), transparent 55%),
+        linear-gradient(135deg, #2a2c33 0%, #373c44 100%);
+      color: #fff;
+    }
+
+    .copy { flex: 1; max-width: 560px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #ffd9a8;
+      margin-bottom: 22px;
+    }
+    .badge .mark { width: 34px; height: 34px; border-radius: 9px; }
+
+    .copy h1 {
+      font-size: 52px;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .copy p {
+      margin-top: 22px;
+      font-size: 22px;
+      line-height: 1.5;
+      color: #c8ccd4;
+    }
+
+    /* Browser-window frame around the real popup. */
+    .window {
+      width: 392px;
+      border-radius: 14px;
+      background: #2a2c33;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      background: #1b1c20;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #febc2e; }
+    .dot.g { background: #28c840; }
+    .urlpill {
+      flex: 1;
+      margin-left: 10px;
+      height: 22px;
+      border-radius: 11px;
+      background: #34363d;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 11px;
+      color: #aeb3bd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    iframe {
+      display: block;
+      width: 392px;
+      height: 100%;
+      border: 0;
+      background: #1e1f24;
+    }
+    .stage { height: 600px; }
+  </style>
+</head>
+<body>
+  <div class="copy">
+    <div class="badge"><img class="mark" src="../icons/icon128.png" alt="" /> Env Domain Switcher</div>
+    <h1 id="headline">Switch the current page between environments — in one click.</h1>
+    <p id="subtext">Same path, different domain. Jump from staging to pre-prod to live without retyping the URL.</p>
+  </div>
+
+  <div class="window">
+    <div class="titlebar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="urlpill" id="urlpill">staging.example.com/products/widgets/blue-widget/</span>
+    </div>
+    <div class="stage"><iframe id="demo" title="popup"></iframe></div>
+  </div>
+
+  <script>
+    const SHOTS = {
+      main: {
+        headline: "Switch the current page between environments — in one click.",
+        subtext: "Same path, different domain. Jump from staging to pre-prod to live without retyping the URL.",
+        scene: "main",
+      },
+      profiles: {
+        headline: "Organise your environments into profiles.",
+        subtext: "Keep a separate set of domains per site or project. Create, rename and delete profiles as you go.",
+        scene: "profiles",
+      },
+      add: {
+        headline: "Add the domains you switch between — including the one you're on.",
+        subtext: "One click adds your current domain. Open every environment in new tabs, or two side by side in split view.",
+        scene: "add",
+      },
+    };
+    const key = new URLSearchParams(location.search).get("s");
+    const shot = SHOTS[key] || SHOTS.main;
+    document.getElementById("headline").textContent = shot.headline;
+    document.getElementById("subtext").textContent = shot.subtext;
+    document.getElementById("demo").src = "popup-demo.html#" + shot.scene;
+  </script>
+</body>
+</html>
